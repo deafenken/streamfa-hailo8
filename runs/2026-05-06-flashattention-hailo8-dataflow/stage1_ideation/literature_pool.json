@@ -1,0 +1,76 @@
+{
+  "generated_at": "2026-05-06T00:00:00Z",
+  "notes": "Verified from official arXiv pages and official Hailo product/technology pages during this session.",
+  "papers": [
+    {
+      "id": "arxiv:2205.14135",
+      "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+      "authors": ["Tri Dao", "Daniel Y. Fu", "Stefano Ermon", "Atri Rudra", "Christopher Re"],
+      "year": 2022,
+      "source_url": "https://arxiv.org/abs/2205.14135",
+      "relevance": "Introduces online softmax plus tiling to minimize memory movement between HBM and SRAM for exact attention."
+    },
+    {
+      "id": "arxiv:2307.08691",
+      "title": "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning",
+      "authors": ["Tri Dao"],
+      "year": 2023,
+      "source_url": "https://arxiv.org/abs/2307.08691",
+      "relevance": "Shows that work partitioning and intra-tile communication structure are first-order performance issues even after online softmax is in place."
+    },
+    {
+      "id": "arxiv:2103.09301",
+      "title": "Softermax: Hardware/Software Co-Design of an Efficient Softmax for Transformers",
+      "authors": ["Jacob R. Stevens", "Rangharajan Venkatesan", "Steve Dai", "Brucek Khailany", "Anand Raghunathan"],
+      "year": 2021,
+      "source_url": "https://arxiv.org/abs/2103.09301",
+      "relevance": "Shows hardware-friendly online normalization and low-precision softmax design for Transformer accelerators."
+    },
+    {
+      "id": "arxiv:2307.03493",
+      "title": "ITA: An Energy-Efficient Attention and Softmax Accelerator for Quantized Transformers",
+      "authors": ["Gamze Islamoglu", "Moritz Scherer", "Gianna Paulin", "Tim Fischer", "Victor J.B. Jung", "Angelo Garofalo", "Luca Benini"],
+      "year": 2023,
+      "source_url": "https://arxiv.org/abs/2307.03493",
+      "relevance": "Demonstrates streaming softmax and integer-only quantized attention as a custom embedded accelerator design point."
+    },
+    {
+      "id": "arxiv:2012.09852",
+      "title": "SpAtten: Efficient Sparse Attention Architecture with Cascade Token and Head Pruning",
+      "authors": ["Hanrui Wang", "Zhekai Zhang", "Song Han"],
+      "year": 2020,
+      "source_url": "https://arxiv.org/abs/2012.09852",
+      "relevance": "Representative accelerator co-design showing attention bottlenecks are driven by data movement, low arithmetic intensity, and runtime structure."
+    },
+    {
+      "id": "arxiv:2302.14705",
+      "title": "AccelTran: A Sparsity-Aware Accelerator for Dynamic Inference with Transformers",
+      "authors": ["Shikhar Tuli", "Niraj K. Jha"],
+      "year": 2023,
+      "source_url": "https://arxiv.org/abs/2302.14705",
+      "relevance": "Uses tiling and dataflow choices to improve data reuse in Transformer accelerators, useful as an architecture baseline family."
+    },
+    {
+      "id": "arxiv:2306.11426",
+      "title": "Exploring the Performance and Efficiency of Transformer Models for NLP on Mobile Devices",
+      "authors": ["Ioannis Panopoulos", "Sokratis Nikolaidis", "Stylianos I. Venieris", "Iakovos S. Venieris"],
+      "year": 2023,
+      "source_url": "https://arxiv.org/abs/2306.11426",
+      "relevance": "Provides evidence that Transformers remain unfriendly to existing mobile accelerators and need hardware-software optimization."
+    }
+  ],
+  "official_docs": [
+    {
+      "id": "hailo:technology",
+      "title": "Hailo Architecture",
+      "source_url": "https://hailo.ai/products/technology/",
+      "relevance": "Confirms structure-defined dataflow, distributed memory fabric, and compiler-based resource mapping."
+    },
+    {
+      "id": "hailo:hailo8",
+      "title": "Hailo-8 AI Accelerator",
+      "source_url": "https://hailo.ai/products/ai-accelerators/hailo-8-ai-accelerator/",
+      "relevance": "Confirms Hailo-8 is an inference-focused edge accelerator with integrated on-chip memory and no external DRAM requirement."
+    }
+  ]
+}

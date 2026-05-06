@@ -1,0 +1,5 @@
+base_config: "configs/base.yaml"
+config_name: "flashattention_gpu_reference"
+method:
+  name: "streamfa"
+reference_mode: true

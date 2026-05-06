@@ -1,0 +1,28 @@
+venue:
+  name: "DATE 2027"
+  track: "Main Conference"
+  official_url: "https://www.date-conference.com/date-2027-call-papers"
+  template_url: "https://www.date-conference.com/author-guidelines"
+  fallback_template_url: "https://template-selector.ieee.org/"
+review_emphasis:
+  - "Hardware-software co-design with measurable system impact"
+  - "Architectural insight rather than pure kernel engineering"
+  - "Concrete evaluation on realistic embedded or edge-AI deployment constraints"
+  - "Reproducible comparisons against credible baselines"
+avoid_patterns:
+  - "GPU-only optimization paper with no dataflow-specific insight"
+  - "Incremental operator porting without architectural analysis"
+  - "Throughput claims unsupported by on-device memory and latency breakdowns"
+  - "Benchmark breadth without a defensible mechanism or mapping contribution"
+format_constraints:
+  page_limit: "TBD from official author guide"
+  anonymized: "TBD from official author guide"
+  style: "Official DATE author kit preferred; IEEE conference fallback only if official kit is unavailable"
+fit_assessment:
+  primary_reason: "This work is primarily about mapping an attention kernel formulation onto an edge dataflow accelerator under memory and execution constraints."
+  why_not_mlsys_first: "The center of gravity is architecture-aware operator realization on Hailo-8, not distributed ML systems or large-scale training/inference infrastructure."
+  alternatives:
+    - venue: "CGO 2027"
+      fit: "Strong if compiler IR lowering, scheduling, and memory-layout transformation become the core novelty."
+    - venue: "ASAP"
+      fit: "Reasonable CCF-C landing spot if the paper is more implementation-heavy and narrower in generality."

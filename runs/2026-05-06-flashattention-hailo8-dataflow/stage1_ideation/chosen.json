@@ -1,0 +1,18 @@
+{
+  "id": "C1",
+  "title": "StreamFA: Exact Streaming FlashAttention for DRAM-Free Dataflow NPUs",
+  "pain_point": "FlashAttention's online softmax and tiling were designed around GPU HBM-to-SRAM traffic and thread-block scheduling, while Hailo-8 uses compiler-mapped distributed memory and structure-defined dataflow. A direct port leaves performance and even feasibility unclear.",
+  "key_intuition": "Recast online softmax as a persistent reduction state carried across dataflow stages and convert blockwise QK, normalization, and PV accumulation into a compiler-schedulable streaming pipeline that never materializes the full score matrix.",
+  "expected_baseline": "FlashAttention-style exact attention kernels on conventional accelerators, anchored by FlashAttention (arXiv:2205.14135) and ITA (arXiv:2307.03493) as the strongest exact/streaming accelerator references.",
+  "novelty_score": 0.78,
+  "feasibility_score": 0.74,
+  "venue_fit_score": 0.9,
+  "expected_compute_hours": 120,
+  "risk_factors": [
+    "Hailo compiler/operator constraints may block an exact realization of the online max/sum state update.",
+    "Reviewer may ask whether the contribution is Hailo-specific unless the mapping principles generalize to DRAM-free dataflow NPUs."
+  ],
+  "supporting_citations": ["arxiv:2205.14135", "arxiv:2307.08691", "arxiv:2307.03493", "arxiv:2302.14705"],
+  "chosen_by": "auto",
+  "chosen_reason": "Best weighted score under 0.45*novelty + 0.30*feasibility + 0.25*venue_fit, and it preserves the strongest DATE-style contribution: exact attention reformulation plus architecture-aware mapping, instead of a narrower approximation or a compiler-only paper."
+}

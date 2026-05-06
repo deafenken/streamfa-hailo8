@@ -1,0 +1,78 @@
+{
+  "materialized_attention_hailo": {
+    "latency_ms": {
+      "mean": 1.229366,
+      "std": 0.02388118031002651,
+      "min": 1.201281,
+      "max": 1.25529
+    },
+    "memory_traffic_bytes": {
+      "mean": 11141120.0,
+      "std": 0.0,
+      "min": 11141120.0,
+      "max": 11141120.0
+    },
+    "on_chip_buffer_peak_bytes": {
+      "mean": 5570560.0,
+      "std": 0.0,
+      "min": 5570560.0,
+      "max": 5570560.0
+    },
+    "relative_output_error": {
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "max_abs_error": {
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "gpu_hours": {
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    }
+  },
+  "method": {
+    "latency_ms": {
+      "mean": 6.7483618000000005,
+      "std": 0.15438925406484746,
+      "min": 6.526366,
+      "max": 6.897521
+    },
+    "memory_traffic_bytes": {
+      "mean": 624640.0,
+      "std": 0.0,
+      "min": 624640.0,
+      "max": 624640.0
+    },
+    "on_chip_buffer_peak_bytes": {
+      "mean": 133120.0,
+      "std": 0.0,
+      "min": 133120.0,
+      "max": 133120.0
+    },
+    "relative_output_error": {
+      "mean": 6.1528464e-07,
+      "std": 3.58803143353006e-09,
+      "min": 6.117185e-07,
+      "max": 6.205405e-07
+    },
+    "max_abs_error": {
+      "mean": 3.4570693969726567e-07,
+      "std": 2.6656007498500273e-08,
+      "min": 2.980232238769531e-07,
+      "max": 3.576278686523438e-07
+    },
+    "gpu_hours": {
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    }
+  }
+}

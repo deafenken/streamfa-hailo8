@@ -1,0 +1,26 @@
+run:
+  run_id: "2026-05-06-flashattention-hailo8-dataflow"
+  results_csv: "../results.csv"
+  logs_dir: "../logs"
+  checkpoints_dir: "../checkpoints"
+
+benchmark:
+  seq_lengths: [128, 256, 512, 1024]
+  head_dim: 64
+  value_dim: 64
+  batch_size: 1
+  num_heads: 4
+  query_tile_size: 64
+  key_tile_size: 64
+  num_cases_per_length: 2
+
+metrics:
+  exactness_rtol: 1.0e-5
+
+runtime:
+  device: "auto"
+  warmup_runs: 1
+  timed_runs: 3
+
+reproducibility:
+  deterministic_cudnn: true

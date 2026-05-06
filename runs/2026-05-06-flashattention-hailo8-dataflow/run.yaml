@@ -1,0 +1,23 @@
+run_id: 2026-05-06-flashattention-hailo8-dataflow
+domain: "Map FlashAttention online softmax and tiled attention aggregation onto the Hailo-8 dataflow architecture"
+created_at: 2026-05-06T00:00:00Z
+target_venue:
+  name: "DATE 2027"
+  track: "Main Conference"
+  source_url: "https://www.date-conference.com/date-2027-call-papers"
+  alternatives:
+    - name: "CGO 2027"
+      reason: "Better fit if the contribution shifts toward compiler scheduling, kernel lowering, and memory-layout transformations."
+    - name: "ASAP"
+      reason: "CCF-C fallback if the work lands as an applied accelerator mapping and measurement paper."
+budget:
+  gpu_hours: 800
+  hardware: "8xH200 plus Hailo-8 development board"
+  wall_clock_days: 30
+deadline: "TBD by target venue CFP"
+mode: autonomous
+positioning: "systems-first"
+constraints:
+  - "Must preserve a real systems or architecture contribution instead of drifting into a benchmark-only paper."
+  - "Must validate on real Hailo-8 deployment constraints, not GPU-only emulation."
+  - "Must compare against strong attention kernel or accelerator baselines without silent downgrade."

@@ -1,0 +1,4 @@
+base_config: "configs/base.yaml"
+config_name: "method"
+method:
+  name: "streamfa"

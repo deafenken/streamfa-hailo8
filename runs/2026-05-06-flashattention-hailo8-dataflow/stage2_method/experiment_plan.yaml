@@ -1,0 +1,70 @@
+hypothesis: "For exact attention inference on Hailo-8-like dataflow NPUs, StreamFA's stream-carried online softmax state reduces intermediate memory traffic by at least 30% and end-to-end attention latency by at least 20% versus a score-materializing baseline, while preserving numerical equivalence within 1e-5 relative output error."
+datasets:
+  - name: "Synthetic attention microbench"
+    split: "generated"
+    size: 200
+    license: "internal-generated"
+    download_url: "N/A"
+    purpose: "Control sequence length, head dimension, and tile shapes for exactness and memory-traffic studies."
+  - name: "Long Range Arena subset"
+    split: "eval"
+    size: 4
+    license: "Apache-2.0"
+    download_url: "https://github.com/google-research/long-range-arena"
+    purpose: "Stress long-context attention behavior on standardized workloads."
+  - name: "TinyBERT/DistilBERT encoder layers exported to ONNX"
+    split: "inference"
+    size: 2
+    license: "model-specific"
+    download_url: "https://huggingface.co/"
+    purpose: "Validate that the method survives realistic compact Transformer deployment graphs."
+baselines:
+  - name: "materialized_attention_hailo"
+    paper: "implementation baseline derived from standard exact attention graph"
+    expected_metric:
+      latency_ms: "reference"
+      memory_traffic_bytes: "reference"
+    must_reproduce: true
+  - name: "flashattention_gpu_reference"
+    paper: "arxiv:2205.14135"
+    expected_metric:
+      relative_output_error: "<=1e-5"
+    must_reproduce: true
+  - name: "streaming_softmax_accelerator_reference"
+    paper: "arxiv:2307.03493"
+    expected_metric:
+      memory_traffic_bytes: "qualitative comparison due to hardware mismatch"
+    must_reproduce: false
+metrics:
+  primary: "latency_ms"
+  secondary:
+    - "memory_traffic_bytes"
+    - "on_chip_buffer_peak_bytes"
+    - "relative_output_error"
+    - "energy_per_inference_mj"
+ablations:
+  - name: "remove_online_state_carry"
+    expected_drop: ">= 25% higher memory traffic or infeasible compilation due to intermediate storage"
+  - name: "uniform_tile_schedule"
+    expected_drop: ">= 10% latency regression versus compiler-aware tile scheduling"
+  - name: "state_precision_downcast"
+    expected_drop: "Numerical error rises above exactness threshold or latency improves with quantified tradeoff"
+compute_estimate:
+  total_gpu_hours: 180
+  per_run_hours: 2
+  num_runs: 45
+  notes: "Primary board evaluation is on Hailo-8; GPU budget is reserved for reference validation, ONNX graph generation, simulation, and fallback profiling."
+seeds: [13, 42, 123, 1234, 7777]
+success_criteria:
+  - "Relative output error versus exact attention reference stays <= 1e-5 across all synthetic and exported-model tests."
+  - "Median latency improves by >= 20% versus materialized_attention_hailo on at least 3 of 4 long-sequence settings."
+  - "Measured or compiler-estimated intermediate memory traffic improves by >= 30% versus materialized_attention_hailo."
+  - "The method compiles and runs on the Hailo-8 deployment path for at least one realistic Transformer-derived attention block."
+failure_criteria:
+  - "Exactness threshold > 1e-5 on any standard test without a proven numerical explanation."
+  - "Latency gain < 10% and memory-traffic gain < 15% on most settings, indicating insufficient architectural benefit."
+  - "The implementation cannot be expressed through the Hailo compilation flow without undocumented manual intervention."
+venue_fit_checks:
+  - "Report both algorithmic exactness and hardware-level memory/latency evidence."
+  - "Include at least one realistic deployed model graph, not only synthetic kernels."
+  - "Separate Hailo-specific implementation details from general dataflow-NPU principles."

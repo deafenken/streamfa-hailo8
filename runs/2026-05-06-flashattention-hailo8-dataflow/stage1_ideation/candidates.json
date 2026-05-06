@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-05-06T00:00:00Z",
+  "perspectives_used": ["architect", "compiler-engineer", "skeptical-reviewer", "edge-product-owner"],
+  "candidates": [
+    {
+      "id": "C1",
+      "title": "StreamFA: Exact Streaming FlashAttention for DRAM-Free Dataflow NPUs",
+      "pain_point": "FlashAttention's online softmax and tiling were designed around GPU HBM-to-SRAM traffic and thread-block scheduling, while Hailo-8 uses compiler-mapped distributed memory and structure-defined dataflow. A direct port leaves performance and even feasibility unclear.",
+      "key_intuition": "Recast online softmax as a persistent reduction state carried across dataflow stages and convert blockwise QK, normalization, and PV accumulation into a compiler-schedulable streaming pipeline that never materializes the full score matrix.",
+      "expected_baseline": "FlashAttention-style exact attention kernels on conventional accelerators, anchored by FlashAttention (arXiv:2205.14135) and ITA (arXiv:2307.03493) as the strongest exact/streaming accelerator references.",
+      "novelty_score": 0.78,
+      "feasibility_score": 0.74,
+      "venue_fit_score": 0.90,
+      "expected_compute_hours": 120,
+      "risk_factors": [
+        "Hailo compiler/operator constraints may block an exact realization of the online max/sum state update.",
+        "Reviewer may ask whether the contribution is Hailo-specific unless the mapping principles generalize to DRAM-free dataflow NPUs."
+      ],
+      "supporting_citations": ["arxiv:2205.14135", "arxiv:2307.08691", "arxiv:2307.03493", "arxiv:2302.14705"]
+    },
+    {
+      "id": "C2",
+      "title": "Quantized Online Softmax for Edge Dataflow Attention with Bounded Accuracy Loss",
+      "pain_point": "Exact softmax is often awkward on embedded accelerators because normalization introduces global row dependencies and expensive exponent/division operations; Hailo-8's low-power edge setting makes those costs more pronounced.",
+      "key_intuition": "Fuse FlashAttention's online normalization with Softermax-style base replacement and integer-domain accumulation to derive a Hailo-friendly approximate softmax that preserves row normalization while reducing state width and control complexity.",
+      "expected_baseline": "Softermax (arXiv:2103.09301) and ITA (arXiv:2307.03493), plus a naive Hailo deployment of standard attention as the system baseline.",
+      "novelty_score": 0.62,
+      "feasibility_score": 0.83,
+      "venue_fit_score": 0.72,
+      "expected_compute_hours": 90,
+      "risk_factors": [
+        "Approximation-based papers often get pushed into 'engineering tweak' territory unless the error analysis is strong.",
+        "If accuracy drops on realistic Transformer workloads, the paper weakens quickly."
+      ],
+      "supporting_citations": ["arxiv:2205.14135", "arxiv:2103.09301", "arxiv:2307.03493"]
+    },
+    {
+      "id": "C3",
+      "title": "Compiler-Led Attention Lowering from Standard ONNX Graphs to Hailo-8 Dataflow Schedules",
+      "pain_point": "The real bottleneck may be graph lowering rather than arithmetic itself: standard attention graphs expose matrix-style semantics, while Hailo executes a resource graph with customized data pipelines. Manual operator decomposition does not scale.",
+      "key_intuition": "Build a source-to-source lowering pass that rewrites standard attention into a small set of dataflow-friendly primitives, with a cost model choosing tile sizes, normalization placement, and partial-sum lifetimes under on-chip memory constraints.",
+      "expected_baseline": "AccelTran (arXiv:2302.14705) as a dataflow-aware transformer accelerator baseline family, with FlashAttention-2 (arXiv:2307.08691) as the work-partitioning reference.",
+      "novelty_score": 0.71,
+      "feasibility_score": 0.68,
+      "venue_fit_score": 0.64,
+      "expected_compute_hours": 140,
+      "risk_factors": [
+        "This may drift toward a CGO-style compiler paper and become a weaker fit for DATE.",
+        "Without enough board-level wins, the work can look like a toolchain patch rather than a research contribution."
+      ],
+      "supporting_citations": ["arxiv:2307.08691", "arxiv:2302.14705", "arxiv:2306.11426"]
+    }
+  ]
+}

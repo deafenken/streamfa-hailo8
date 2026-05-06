@@ -1,0 +1,25 @@
+{
+  "fetched_at": "2026-05-06",
+  "primary_venue": "DATE 2027",
+  "sources": [
+    {
+      "type": "author_guidelines",
+      "url": "https://www.date-conference.com/author-guidelines",
+      "status": "identified",
+      "notes": "Official DATE author guideline page identified and should be preferred for final template retrieval."
+    },
+    {
+      "type": "cfp",
+      "url": "https://www.date-conference.com/date-2027-call-papers",
+      "status": "identified",
+      "notes": "Official CFP page identified for venue targeting."
+    },
+    {
+      "type": "fallback_template",
+      "url": "https://template-selector.ieee.org/",
+      "status": "fallback_only",
+      "notes": "Use only if DATE author kit cannot be fetched in this environment."
+    }
+  ],
+  "fallback_notes": "Network-restricted environment prevented downloading the full author kit into latex_template during this step. Keep this as a temporary placeholder and fetch the official template before Stage 4."
+}
